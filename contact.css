@@ -1255,3 +1255,38 @@ body.menu-open { overflow: hidden; }
   .menu-item-num { font-size:8px !important; margin-left:6px !important; }
   .menu-secondary-links { grid-template-columns:1fr !important; gap:8px !important; }
 }
+
+
+/* ==========================================================
+   NOIRÉ — MOBILE CONTACT SELECT OPTIONS
+   Keep the option checkboxes and labels on independent,
+   non-overlapping rows.
+   ========================================================== */
+@media (max-width: 800px) {
+    .select-panel {
+        width: 100% !important;
+    }
+
+    .select-option {
+        display: flex !important;
+        align-items: center !important;
+        min-height: 42px !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        gap: 12px !important;
+        padding: 10px 0 !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
+    }
+
+    .select-option i {
+        display: inline-block !important;
+        width: 15px !important;
+        height: 15px !important;
+        min-width: 15px !important;
+        min-height: 15px !important;
+        margin: 0 !important;
+        flex: 0 0 15px !important;
+        box-sizing: border-box !important;
+    }
+}
