@@ -837,6 +837,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
         window.addEventListener("resize", activateVisibleReveals);
 
+        /* Mobile fallback: reveal products as they approach the viewport even
+           if IntersectionObserver is delayed by a mobile browser/page cache. */
+        function revealShopProductsOnScroll() {
+            var mobile = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
+            if (!mobile) return;
+
+            for (var p = 0; p < products.length; p++) {
+                var product = products[p];
+                if (product.classList.contains("hidden") || product.classList.contains("active")) continue;
+                var rect = product.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 1.12 && rect.bottom > -40) {
+                    product.classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", revealShopProductsOnScroll, { passive: true });
+        window.addEventListener("load", revealShopProductsOnScroll, { once: true });
+        setTimeout(revealShopProductsOnScroll, 120);
+        setTimeout(revealShopProductsOnScroll, 500);
+
     }
 
 

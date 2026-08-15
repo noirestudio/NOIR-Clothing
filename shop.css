@@ -1694,3 +1694,116 @@ body.menu-open { overflow: hidden; }
   .menu-item-num { font-size:8px !important; margin-left:6px !important; }
   .menu-secondary-links { grid-template-columns:1fr !important; gap:8px !important; }
 }
+
+/* ==========================================================
+   NOIRÉ — MOBILE SHOP GRID
+   Two readable products per row on phones.
+   ========================================================== */
+@media (max-width: 600px) {
+    .shop-content {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .shop-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: 12px !important;
+        row-gap: 58px !important;
+        width: 100% !important;
+        transform: none !important;
+        zoom: 1 !important;
+    }
+
+    .shop-product {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .product-image {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 3 / 4 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .product-images,
+    .product-img,
+    .product-img-front,
+    .product-img-back {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .product-img,
+    .product-img-front,
+    .product-img-back {
+        object-fit: cover !important;
+    }
+
+    .product-info {
+        display: block !important;
+        min-width: 0 !important;
+        padding: 9px 0 0 !important;
+    }
+
+    .product-info h2 {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        margin: 0 !important;
+    }
+
+    .product-code {
+        font-size: 7px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .product-price {
+        font-size: 8px !important;
+        padding-top: 5px !important;
+    }
+
+    .quick-view {
+        display: none !important;
+    }
+
+    .product-number {
+        top: 6px !important;
+        left: 6px !important;
+        font-size: 7px !important;
+    }
+
+    /* First row is visible immediately. Later products reveal as they
+       enter the viewport; JS can add .active when scrolling. */
+    .shop-product.reveal-up {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .7s cubic-bezier(.16,1,.3,1),
+                    transform .7s cubic-bezier(.16,1,.3,1);
+    }
+
+    .shop-grid > .shop-product:nth-child(-n+2) {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .shop-product.reveal-up.active,
+    .shop-product.reveal-up.is-visible,
+    .shop-product.reveal-up.visible,
+    .shop-product.reveal-up.revealed,
+    .shop-product.reveal-up.show {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: 10px !important;
+        row-gap: 52px !important;
+    }
+}
