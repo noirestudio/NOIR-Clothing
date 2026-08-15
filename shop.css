@@ -1694,3 +1694,56 @@ body.menu-open { overflow: hidden; }
   .menu-item-num { font-size:8px !important; margin-left:6px !important; }
   .menu-secondary-links { grid-template-columns:1fr !important; gap:8px !important; }
 }
+
+
+/* ==========================================================
+   NOIRÉ — MOBILE SHOP GRID
+   Four products stay visible across each mobile row.
+   ========================================================== */
+@media (max-width: 600px) {
+    .shop-content {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .shop-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 22px 7px !important;
+    }
+
+    .product-image {
+        width: 100% !important;
+        aspect-ratio: 3 / 4 !important;
+    }
+
+    .product-info {
+        display: block !important;
+        padding: 8px 0 10px !important;
+    }
+
+    .product-code {
+        font-size: 7px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .product-info h2 {
+        font-size: 9px !important;
+        line-height: 1.15 !important;
+        margin: 0 !important;
+    }
+
+    .product-price {
+        font-size: 8px !important;
+        padding-top: 6px !important;
+    }
+
+    .quick-view {
+        display: none !important;
+    }
+
+    .product-number {
+        top: 6px !important;
+        left: 6px !important;
+        font-size: 7px !important;
+    }
+}

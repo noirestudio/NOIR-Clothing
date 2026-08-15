@@ -435,3 +435,43 @@ body.menu-open { overflow: hidden !important; }
     .noire-menu-number { font-size:7px !important; width:45px !important; }
     .noire-menu-bottom { left:17px !important; right:17px !important; bottom:18px !important; font-size:7px !important; }
 }
+
+
+/* ==========================================================
+   NOIRÉ — MOBILE FIXED NAV CONTRAST
+   The fixed menu control remains readable over both dark and
+   light page sections while scrolling.
+   ========================================================== */
+@media (max-width: 800px) {
+    .nav {
+        padding: 14px 14px !important;
+        z-index: 11000 !important;
+    }
+
+    .nav .menu-button {
+        background: rgba(9, 9, 9, .82) !important;
+        color: #efede8 !important;
+        border: 1px solid rgba(239, 237, 232, .16) !important;
+        border-radius: 999px !important;
+        padding: 9px 12px !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+    }
+
+    .nav .logo {
+        background: rgba(9, 9, 9, .82) !important;
+        color: #efede8 !important;
+        border: 1px solid rgba(239, 237, 232, .16) !important;
+        border-radius: 999px !important;
+        padding: 9px 13px !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+    }
+
+    .nav .menu-button.active,
+    .nav .menu-button:focus-visible {
+        background: rgba(9, 9, 9, .94) !important;
+    }
+}

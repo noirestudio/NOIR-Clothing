@@ -1977,3 +1977,58 @@ body.menu-open { overflow: hidden; }
   .menu-item-num { font-size:8px !important; margin-left:6px !important; }
   .menu-secondary-links { grid-template-columns:1fr !important; gap:8px !important; }
 }
+
+
+/* ==========================================================
+   NOIRÉ — MOBILE RESPONSIVE FIXES
+   ========================================================== */
+@media (max-width: 800px) {
+    /* The editorial feature becomes a clean image + text stack.
+       This prevents the image from forcing a wide crop and keeps
+       the title completely readable on narrow screens. */
+    .feature {
+        min-height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+    }
+
+    .feature-image {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 4 / 5 !important;
+        margin-left: 0 !important;
+        flex: none !important;
+        overflow: hidden !important;
+    }
+
+    .feature-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center center !important;
+        background: #111 !important;
+        transform: none !important;
+    }
+
+    .feature:hover .feature-image img {
+        transform: none !important;
+    }
+
+    .feature-text {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+        padding: 24px 20px 55px !important;
+        background: #090909 !important;
+        z-index: 2 !important;
+    }
+
+    .feature-text h2 {
+        margin: 10px 0 24px !important;
+        font-size: clamp(42px, 12vw, 68px) !important;
+        line-height: .9 !important;
+    }
+}
