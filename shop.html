@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOIRÉ — Shop</title>
+
+    <link rel="stylesheet" href="shop.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital@0;1&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================
+           PRODUCT HIGHLIGHT
+        ========================================= */
+
+        .shop-product.product-highlight {
+
+            position: relative;
+
+            z-index: 5;
+
+            animation:
+                productHighlight
+                3.5s
+                cubic-bezier(0.16, 1, 0.3, 1)
+                forwards;
+
+        }
+
+
+        .shop-product.product-highlight::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: -14px;
+
+            border: 1px solid rgba(239, 237, 232, 0.8);
+
+            pointer-events: none;
+
+            opacity: 0;
+
+            animation:
+                highlightBorder
+                3.5s
+                ease
+                forwards;
+
+        }
+
+
+        .shop-product.product-highlight::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: -25px;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(239, 237, 232, 0.10),
+                    transparent 65%
+                );
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            opacity: 0;
+
+            animation:
+                highlightGlow
+                3.5s
+                ease
+                forwards;
+
+        }
+
+
+        @keyframes productHighlight {
+
+            0% {
+                transform: translateY(20px);
+            }
+
+            20% {
+                transform: translateY(0);
+            }
+
+            75% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+
+
+        @keyframes highlightBorder {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+
+            15% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            70% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+
+        }
+
+
+        @keyframes highlightGlow {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            20% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            70% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.02);
+            }
+
+        }
+
+
+        /* Make sure highlighted product appears above nearby products */
+
+        .shop-product.product-highlight .product-image {
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        /* Mobile adjustment */
+
+        @media (max-width: 800px) {
+
+            .shop-product.product-highlight::before {
+                inset: -8px;
+            }
+
+            .shop-product.product-highlight::after {
+                inset: -15px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     PAGE TRANSITION
+========================================= -->
+
+<div class="page-transition">
+
+    <div class="transition-top">
+
+        <span>NOIRÉ®</span>
+
+        <span>EST. 2026</span>
+
+    </div>
+
+
+    <div class="transition-center">
+
+        <span class="transition-number">
+            02
+        </span>
+
+        <h2 class="transition-title">
+            SHOP
+        </h2>
+
+    </div>
+
+
+    <div class="transition-bottom">
+
+        <span>
+            ENTERING EXPERIENCE
+        </span>
+
+        <span>
+            NOIRÉ STUDIO
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<header class="nav">
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <span class="menu-btn-text">MENU</span>
+            <span class="menu-btn-plus">+</span>
+        </button>
+        <a href="index.html" class="logo">NOIRÉ<span>®</span></a>
+    </header>
+
+
+<!-- NOIRÉ — SEROTONINN-INSPIRED FULLSCREEN MENU -->
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="noire-menu" role="dialog" aria-modal="true" aria-label="NOIRÉ navigation">
+        <div class="noire-menu-left">
+            <img class="noire-menu-model" id="menu-model-img" src="images/jacket front.webp" alt="">
+            <div class="noire-menu-image-shade"></div>
+            <div class="noire-menu-grain"></div>
+
+            <div class="noire-menu-top">
+                <span>SELECT / DESTINATION</span>
+                <span>NOIRÉ / 001</span>
+            </div>
+
+            <nav class="noire-menu-nav" aria-label="Main navigation">
+                <a href="index.html" class="noire-menu-item menu-item" data-page="HOME" data-number="01">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="HOME" aria-label="Home"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 01 ]</span>
+                </a>
+                <a href="shop.html" class="noire-menu-item menu-item" data-page="SHOP" data-number="02">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="SHOP" aria-label="Shop"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 02 ]</span>
+                </a>
+                <a href="about.html" class="noire-menu-item menu-item" data-page="ABOUT" data-number="03">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="ABOUT" aria-label="About"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 03 ]</span>
+                </a>
+                <a href="contact.html" class="noire-menu-item menu-item" data-page="CONTACT" data-number="04">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="CONTACT" aria-label="Contact"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 04 ]</span>
+                </a>
+            </nav>
+
+            <div class="noire-menu-bottom">
+                <span>PAKISTAN / WORLDWIDE</span>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+                <span>© NOIRÉ 2026</span>
+            </div>
+        </div>
+
+        <div class="noire-menu-right" aria-hidden="true">
+            <div class="noire-menu-right-lines"></div>
+            <div class="noire-wordmark" aria-hidden="true">
+                <span class="noire-wordmark-outline">NOIRÉ</span>
+                <span class="noire-wordmark-fill">NOIRÉ</span>
+            </div>
+            <span class="noire-wordmark-small">OBJECTS / 2026</span>
+        </div>
+
+        <button class="noire-menu-close" id="menu-close" type="button" aria-label="Close menu">
+            <span></span><span></span>
+        </button>
+    </div>
+</div>
+
+    <main>
+
+
+    <!-- =========================================
+         SHOP HERO
+    ========================================= -->
+
+    <section class="shop-hero">
+
+
+        <div class="shop-meta reveal-up">
+
+            <span>
+                NOIRÉ / COLLECTION 01
+            </span>
+
+            <span>
+                2026
+            </span>
+
+        </div>
+
+
+        <div class="shop-title-wrap">
+
+
+            <h1 class="reveal-up delay-1">
+
+                SHOP<br>
+
+                <i>
+                    NOIRÉ.
+                </i>
+
+            </h1>
+
+
+            <p class="reveal-up delay-2">
+
+                Contemporary garments designed
+                with a focus on form, function
+                and everyday movement.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         SHOP CONTENT
+    ========================================= -->
+
+    <section class="shop-content">
+
+
+        <!-- SHOP HEADER -->
+
+        <div class="shop-header reveal-up">
+
+
+            <div class="shop-header-left">
+
+                <span class="shop-label">
+                    COLLECTION / 01
+                </span>
+
+
+                <span class="product-count">
+                    12 PRODUCTS
+                </span>
+
+            </div>
+
+
+            <span class="shop-label">
+                SELECT CATEGORY
+            </span>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             CATEGORY FILTERS
+        ========================================= -->
+
+        <div class="filters reveal-up delay-1">
+
+
+            <button
+                class="filter active"
+                type="button"
+                data-filter="all"
+            >
+                ALL
+            </button>
+
+
+            <button
+                class="filter"
+                type="button"
+                data-filter="shirts"
+            >
+                SHIRTS
+            </button>
+
+
+            <button
+                class="filter"
+                type="button"
+                data-filter="tshirts"
+            >
+                T-SHIRTS
+            </button>
+
+
+            <button
+                class="filter"
+                type="button"
+                data-filter="jackets"
+            >
+                JACKETS
+            </button>
+
+
+            <button
+                class="filter"
+                type="button"
+                data-filter="hoodies"
+            >
+                HOODIES
+            </button>
+
+
+            <button
+                class="filter"
+                type="button"
+                data-filter="trousers"
+            >
+                TROUSERS
+            </button>
+
+
+            <button
+                class="filter"
+                type="button"
+                data-filter="pants"
+            >
+                PANTS
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             PRODUCT GRID
+        ========================================= -->
+
+        <div class="shop-grid">
+
+
+
+            <!-- =====================================
+                 PRODUCT 01
+            ====================================== -->
+
+            <article
+                id="product-1"
+                class="shop-product"
+                data-product-id="1"
+                data-category="jackets"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        01
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/jacket front.webp"
+                            alt="The poet jacket front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/jacket back.webp"
+                            alt="The poet jacket back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 001
+                        </span>
+
+
+                        <h2>
+                            The poet jacket (V7)
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.119,900
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 02
+            ====================================== -->
+
+            <article
+                id="product-2"
+                class="shop-product"
+                data-product-id="2"
+                data-category="tshirts"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        02
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/t shirt front.webp"
+                            alt="The Last Line T-Shirt front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/t shirt back.webp"
+                            alt="The Last Line T-Shirt back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 002
+                        </span>
+
+
+                        <h2>
+                            The Last Line T-Shirt
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.31,200
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 03
+            ====================================== -->
+
+            <article
+                id="product-3"
+                class="shop-product"
+                data-product-id="3"
+                data-category="trousers"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        03
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/trouser front.webp"
+                            alt="Kinari Trousers front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/trouser back.webp"
+                            alt="Kinari Trousers back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 003
+                        </span>
+
+
+                        <h2>
+                            Kinari Trousers
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.64,800
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 04
+            ====================================== -->
+
+            <article
+                id="product-4"
+                class="shop-product"
+                data-product-id="4"
+                data-category="shirts"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        04
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/shirt front.webp"
+                            alt="Handwoven full-sleeve button-down front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/shirt back.webp"
+                            alt="Handwoven full-sleeve button-down back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 004
+                        </span>
+
+
+                        <h2>
+                            Handwoven full-sleeve button-down
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.48,000
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 05
+            ====================================== -->
+
+            <article
+                id="product-5"
+                class="shop-product"
+                data-product-id="5"
+                data-category="hoodies"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        05
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/hoodie front.webp"
+                            alt="Railway line hoodie front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/hoodie back.webp"
+                            alt="Railway line hoodie back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 005
+                        </span>
+
+
+                        <h2>
+                            Railway line hoodie
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.34,800
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 06
+            ====================================== -->
+
+            <article
+                id="product-6"
+                class="shop-product"
+                data-product-id="6"
+                data-category="pants"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        06
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/pant front.webp"
+                            alt="Day Off Sweatpants front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/pant back.webp"
+                            alt="Day Off Sweatpants back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 006
+                        </span>
+
+
+                        <h2>
+                            Day Off Sweatpants
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.28,800
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 07
+            ====================================== -->
+
+            <article
+                id="product-7"
+                class="shop-product"
+                data-product-id="7"
+                data-category="shirts"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        07
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/shirt2 front.webp"
+                            alt="Bazm Patchwork T-Shirt front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/shirt2 back.webp"
+                            alt="Bazm Patchwork T-Shirt back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 007
+                        </span>
+
+
+                        <h2>
+                            Bazm Patchwork T-Shirt
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.39,600
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 08
+            ====================================== -->
+
+            <article
+                id="product-8"
+                class="shop-product"
+                data-product-id="8"
+                data-category="tshirts"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        08
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/shirt3 front.webp"
+                            alt="Angan T-Shirt front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/shirt3 back.webp"
+                            alt="Angan T-Shirt back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 008
+                        </span>
+
+
+                        <h2>
+                            Angan T-Shirt
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.31,200
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 09
+            ====================================== -->
+
+            <article
+                id="product-9"
+                class="shop-product"
+                data-product-id="9"
+                data-category="jackets"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        09
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/jacket2 front.webp"
+                            alt="Remnants Of Spring Jacket front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/jacket2 back.webp"
+                            alt="Remnants Of Spring Jacket back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 009
+                        </span>
+
+
+                        <h2>
+                            Remnants Of Spring Jacket
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.143,900
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 10
+            ====================================== -->
+
+            <article
+                id="product-10"
+                class="shop-product"
+                data-product-id="10"
+                data-category="hoodies"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        10
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/hoodie2 front.webp"
+                            alt="Emerald made in PAK Hoodie front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/hoodie2 back.webp"
+                            alt="Emerald made in PAK Hoodie back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 010
+                        </span>
+
+
+                        <h2>
+                            Emerald made in PAK Hoodie (V6)
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.40,800
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 11
+            ====================================== -->
+
+            <article
+                id="product-11"
+                class="shop-product"
+                data-product-id="11"
+                data-category="trousers"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        11
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/trouser2 front.webp"
+                            alt="Handprinted cotton trousers front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/trouser2 back.webp"
+                            alt="Handprinted cotton trousers back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 011
+                        </span>
+
+
+                        <h2>
+                            Handprinted cotton trousers
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.43,200
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =====================================
+                 PRODUCT 12
+            ====================================== -->
+
+            <article
+                id="product-12"
+                class="shop-product"
+                data-product-id="12"
+                data-category="pants"
+            >
+
+
+                <div class="product-image">
+
+
+                    <span class="product-number">
+                        12
+                    </span>
+
+
+                    <div class="product-images">
+
+
+                        <img
+                            class="product-img product-img-front"
+                            src="images/pant2 front.webp"
+                            alt="Andheri raat denim pants front"
+                        >
+
+
+                        <img
+                            class="product-img product-img-back"
+                            src="images/pant2 back.webp"
+                            alt="Andheri raat denim pants back"
+                        >
+
+
+                    </div>
+
+
+                    <button
+                        class="quick-view"
+                        type="button"
+                    >
+                        VIEW ↗
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="product-info">
+
+
+                    <div>
+
+
+                        <span class="product-code">
+                            NOIRÉ / 012
+                        </span>
+
+
+                        <h2>
+                            Andheri raat denim pants
+                        </h2>
+
+
+                    </div>
+
+
+                    <span class="product-price">
+                        Rs.48,000
+                    </span>
+
+
+                </div>
+
+
+            </article>
+
+
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+
+    <h2 class="reveal-up">
+        NOIRÉ
+    </h2>
+
+
+    <div class="reveal-up delay-1">
+
+        <span>
+            © 2026
+        </span>
+
+        <span>
+            PAKISTAN / WORLDWIDE
+        </span>
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="shop.js"></script>
+    <script src="menu.js"></script>
+</body>
+
+</html>

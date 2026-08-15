@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOIRÉ — Contact</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="contact.css">
+
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+
+    <div class="page-transition">
+
+        <div class="transition-top">
+            <span>NOIRÉ®</span>
+            <span>EST. 2026</span>
+        </div>
+
+        <div class="transition-center">
+            <span class="transition-number">04</span>
+            <h2 class="transition-title">CONTACT</h2>
+        </div>
+
+        <div class="transition-bottom">
+            <span>ENTERING EXPERIENCE</span>
+            <span>NOIRÉ STUDIO</span>
+        </div>
+
+    </div>
+
+
+    <header class="nav">
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <span class="menu-btn-text">MENU</span>
+            <span class="menu-btn-plus">+</span>
+        </button>
+        <a href="index.html" class="logo">NOIRÉ<span>®</span></a>
+    </header>
+
+
+    <!-- NOIRÉ — SEROTONINN-INSPIRED FULLSCREEN MENU -->
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="noire-menu" role="dialog" aria-modal="true" aria-label="NOIRÉ navigation">
+        <div class="noire-menu-left">
+            <img class="noire-menu-model" id="menu-model-img" src="images/jacket front.webp" alt="">
+            <div class="noire-menu-image-shade"></div>
+            <div class="noire-menu-grain"></div>
+
+            <div class="noire-menu-top">
+                <span>SELECT / DESTINATION</span>
+                <span>NOIRÉ / 001</span>
+            </div>
+
+            <nav class="noire-menu-nav" aria-label="Main navigation">
+                <a href="index.html" class="noire-menu-item menu-item" data-page="HOME" data-number="01">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="HOME" aria-label="Home"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 01 ]</span>
+                </a>
+                <a href="shop.html" class="noire-menu-item menu-item" data-page="SHOP" data-number="02">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="SHOP" aria-label="Shop"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 02 ]</span>
+                </a>
+                <a href="about.html" class="noire-menu-item menu-item" data-page="ABOUT" data-number="03">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="ABOUT" aria-label="About"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 03 ]</span>
+                </a>
+                <a href="contact.html" class="noire-menu-item menu-item" data-page="CONTACT" data-number="04">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="CONTACT" aria-label="Contact"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 04 ]</span>
+                </a>
+            </nav>
+
+            <div class="noire-menu-bottom">
+                <span>PAKISTAN / WORLDWIDE</span>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+                <span>© NOIRÉ 2026</span>
+            </div>
+        </div>
+
+        <div class="noire-menu-right" aria-hidden="true">
+            <div class="noire-menu-right-lines"></div>
+            <div class="noire-wordmark" aria-hidden="true">
+                <span class="noire-wordmark-outline">NOIRÉ</span>
+                <span class="noire-wordmark-fill">NOIRÉ</span>
+            </div>
+            <span class="noire-wordmark-small">OBJECTS / 2026</span>
+        </div>
+
+        <button class="noire-menu-close" id="menu-close" type="button" aria-label="Close menu">
+            <span></span><span></span>
+        </button>
+    </div>
+</div>
+
+    <main>
+
+        <section class="contact-hero">
+
+            <span class="reveal-up">CONTACT / 001</span>
+
+            <h1>
+                <span class="reveal-line"><span>LET'S</span></span>
+                <span class="reveal-line"><span>TALK</span></span>
+                <span class="reveal-line"><span><i>WORK.</i></span></span>
+            </h1>
+
+        </section>
+
+
+        <section class="contact-grid">
+
+            <form class="contact-form" novalidate>
+
+                <div class="form-head reveal-up">
+                    <span>GET IN TOUCH</span>
+                    <h2>Contact us</h2>
+                    <p>Tell us a little about yourself and we'll get<br class="br-desktop"> back to you as soon as we
+                        can.</p>
+                </div>
+
+
+                <div class="field reveal-up delay-1">
+
+                    <label>01 / FULL NAME</label>
+
+                    <input type="text" name="name" placeholder="Your full name" required>
+
+                </div>
+
+
+                <div class="field reveal-up delay-2">
+
+                    <label>02 / EMAIL</label>
+
+                    <input type="email" name="email" placeholder="Your email" required>
+
+                    <span class="field-error">Invalid email, please enter a valid one</span>
+
+                </div>
+
+
+                <div class="field select-field reveal-up delay-3">
+
+                    <label>03 / SELECT A TOPIC</label>
+
+                    <button type="button" class="select-toggle" aria-expanded="false">
+
+                        <span class="select-value">What can we help with?</span>
+                        <span class="select-caret">↓</span>
+
+                    </button>
+
+                    <div class="select-panel">
+
+                        <button type="button" class="select-option" data-value="Collaboration">
+                            <i></i> Collaboration
+                        </button>
+
+                        <button type="button" class="select-option" data-value="Orders">
+                            <i></i> Orders
+                        </button>
+
+                        <button type="button" class="select-option" data-value="Returns">
+                            <i></i> Returns
+                        </button>
+
+                        <button type="button" class="select-option" data-value="Feedback">
+                            <i></i> Feedback
+                        </button>
+
+                        <button type="button" class="select-option" data-value="Support">
+                            <i></i> Support
+                        </button>
+
+                        <button type="button" class="select-option" data-value="Press">
+                            <i></i> Press
+                        </button>
+
+                    </div>
+
+                    <input type="hidden" name="topic" class="select-hidden-input">
+
+                </div>
+
+
+                <div class="field reveal-up delay-4">
+
+                    <label>04 / PHONE <i>(optional)</i></label>
+
+                    <input type="tel" name="phone" placeholder="Your phone number">
+
+                </div>
+
+
+                <div class="field reveal-up delay-5">
+
+                    <label>05 / MESSAGE</label>
+
+                    <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-button reveal-up delay-6">
+
+                    <span class="submit-label">SEND MESSAGE</span>
+
+                    <span class="submit-arrow">↗</span>
+
+                </button>
+
+            </form>
+
+
+            <div class="contact-side">
+
+                <div class="contact-side-info reveal-right">
+
+                    <span>NOIRÉ STUDIO</span>
+
+                    <p>
+                        We are an independent clothing studio based
+                        in Karachi, Pakistan, creating considered
+                        garments for people who refuse to blend in.
+                    </p>
+
+                    <p>
+                        Reach out for collaborations, stockist
+                        inquiries, press or just to say hello.
+                    </p>
+
+                    <div class="contact-side-links">
+
+                        <a href="mailto:hello@noire-studio.com">
+                            EMAIL ( hello@noire-studio.com ) ↗
+                        </a>
+
+                        <a href="https://instagram.com" target="_blank" rel="noopener">
+                            INSTAGRAM ( @noire.studio ) ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-side-image reveal-image">
+
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=90"
+                        alt="NOIRÉ studio">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="contact-brand">
+            <div class="contact-brand-inner">
+                <span>NOIRÉ STUDIO</span>
+
+                <h2>NOIRÉ</h2>
+
+                <span>PAKISTAN / WORLDWIDE</span>
+            </div>
+        </section>
+
+
+        <footer>
+
+            <div class="reveal-up">NOIRÉ®</div>
+            <div class="reveal-up delay-1">PAKISTAN / WORLDWIDE</div>
+            <div class="reveal-up delay-2">© 2026</div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- SUCCESS MODAL -->
+
+    <div class="success-modal">
+
+        <div class="success-panel">
+
+            <span class="success-check">✓</span>
+
+            <h3>Successfully sent</h3>
+
+            <p>Your message has landed in our inbox. We'll get back to you shortly.</p>
+
+            <button type="button" class="success-close">
+                OK
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="contact.js"></script>
+    <script src="menu.js"></script>
+
+</body>
+
+</html>

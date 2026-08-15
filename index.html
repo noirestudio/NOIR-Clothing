@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOIRÉ — Objects for the Unordinary</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <div class="cursor"></div>
+
+
+    <!-- PAGE TRANSITION -->
+    <div class="page-transition">
+
+        <div class="transition-top">
+            <span>NOIRÉ®</span>
+            <span>EST. 2026</span>
+        </div>
+
+        <div class="transition-center">
+            <span class="transition-number">01</span>
+            <h2 class="transition-title">HOME</h2>
+        </div>
+
+        <div class="transition-bottom">
+            <span>ENTERING EXPERIENCE</span>
+            <span>NOIRÉ STUDIO</span>
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <header class="nav">
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <span class="menu-btn-text">MENU</span>
+            <span class="menu-btn-plus">+</span>
+        </button>
+        <a href="index.html" class="logo">NOIRÉ<span>®</span></a>
+    </header>
+
+
+    <!-- NOIRÉ — SEROTONINN-INSPIRED FULLSCREEN MENU -->
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="noire-menu" role="dialog" aria-modal="true" aria-label="NOIRÉ navigation">
+        <div class="noire-menu-left">
+            <img class="noire-menu-model" id="menu-model-img" src="images/jacket front.webp" alt="">
+            <div class="noire-menu-image-shade"></div>
+            <div class="noire-menu-grain"></div>
+
+            <div class="noire-menu-top">
+                <span>SELECT / DESTINATION</span>
+                <span>NOIRÉ / 001</span>
+            </div>
+
+            <nav class="noire-menu-nav" aria-label="Main navigation">
+                <a href="index.html" class="noire-menu-item menu-item" data-page="HOME" data-number="01">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="HOME" aria-label="Home"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 01 ]</span>
+                </a>
+                <a href="shop.html" class="noire-menu-item menu-item" data-page="SHOP" data-number="02">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="SHOP" aria-label="Shop"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 02 ]</span>
+                </a>
+                <a href="about.html" class="noire-menu-item menu-item" data-page="ABOUT" data-number="03">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="ABOUT" aria-label="About"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 03 ]</span>
+                </a>
+                <a href="contact.html" class="noire-menu-item menu-item" data-page="CONTACT" data-number="04">
+                    <span class="noire-bracket" aria-hidden="true">[</span>
+                    <span class="noire-menu-word menu-item-text" data-text="CONTACT" aria-label="Contact"></span>
+                    <span class="noire-bracket" aria-hidden="true">]</span>
+                    <span class="noire-menu-number">[ 04 ]</span>
+                </a>
+            </nav>
+
+            <div class="noire-menu-bottom">
+                <span>PAKISTAN / WORLDWIDE</span>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+                <span>© NOIRÉ 2026</span>
+            </div>
+        </div>
+
+        <div class="noire-menu-right" aria-hidden="true">
+            <div class="noire-menu-right-lines"></div>
+            <div class="noire-wordmark" aria-hidden="true">
+                <span class="noire-wordmark-outline">NOIRÉ</span>
+                <span class="noire-wordmark-fill">NOIRÉ</span>
+            </div>
+            <span class="noire-wordmark-small">OBJECTS / 2026</span>
+        </div>
+
+        <button class="noire-menu-close" id="menu-close" type="button" aria-label="Close menu">
+            <span></span><span></span>
+        </button>
+    </div>
+</div>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-slides">
+
+                <div class="hero-slide active">
+                    <img src="carousel images/2nd image.jpg" alt="NOIRÉ collection">
+                </div>
+
+                <div class="hero-slide">
+                    <img src="carousel images/1st image.jpg" alt="NOIRÉ collection">
+                </div>
+
+                <div class="hero-slide">
+                    <img src="carousel images/3rd image.jpg" alt="NOIRÉ collection">
+                </div>
+
+            </div>
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-small reveal-up">
+                    <span>NOIRÉ / COLLECTION 01</span>
+                    <span>FW — 2026</span>
+                </div>
+
+                <h1 class="reveal-up delay-1">
+                    WEAR<br>
+                    <i>THE</i><br>
+                    UNKNOWN.
+                </h1>
+
+                <div class="hero-bottom reveal-up delay-2">
+
+                    <p>
+                        Clothing created for those<br>
+                        who refuse to disappear.
+                    </p>
+
+                    <a href="shop.html" class="circle-link">
+                        <span>EXPLORE<br>COLLECTION</span>
+                        <strong>↘</strong>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MARQUEE -->
+
+        <section class="marquee">
+
+            <div class="marquee-track">
+
+                <span>NOIRÉ</span>
+                <span>—</span>
+                <span>BEYOND ORDINARY</span>
+                <span>—</span>
+                <span>NOIRÉ</span>
+                <span>—</span>
+                <span>BEYOND ORDINARY</span>
+                <span>—</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRO -->
+
+        <section class="intro">
+
+            <div class="section-label reveal-up">
+                <span>01</span>
+                <span>THE PHILOSOPHY</span>
+            </div>
+
+            <div class="intro-content">
+
+                <h2 class="reveal-up">
+                    Fashion should<br>
+                    <i>feel</i> like art.
+                </h2>
+
+                <div class="intro-copy">
+
+                    <p class="reveal-up delay-1">
+                        NOIRÉ is an independent clothing studio
+                        exploring the space between fashion,
+                        architecture and identity.
+                    </p>
+
+                    <p class="reveal-up delay-2">
+                        We create pieces that aren't designed
+                        to follow a season — they're designed
+                        to become part of yours.
+                    </p>
+
+                    <a href="about.html" class="text-link reveal-up delay-3">
+                        DISCOVER NOIRÉ
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURE -->
+
+        <section class="feature">
+
+            <div class="feature-image reveal-scale">
+
+                <img
+                    src="https://pk.rastah.co/cdn/shop/files/ChatGPT_Image_Jun_18_2026_04_04_50_PM.jpg?format=webp&v=1781979838&width=1200"
+                    alt="Remnants Of Spring Jacket"
+                    style="object-position: top center;">
+
+            </div>
+
+            <div class="feature-text reveal-right">
+
+                <span>OBJECT / 009</span>
+
+                <h2>
+                    Remnants<br>
+                    <i>of Spring</i><br>
+                    Jacket
+                </h2>
+
+                <a href="shop.html#product-9" class="view-object-link">
+                    VIEW OBJECT
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTION -->
+
+        <section class="collection">
+
+            <div class="section-label reveal-up">
+                <span>02</span>
+                <span>SELECTED OBJECTS</span>
+            </div>
+
+            <div class="collection-heading">
+
+                <h2 class="reveal-up">
+                    Made to<br>
+                    <i>remain.</i>
+                </h2>
+
+                <p class="reveal-up delay-1">
+                    A limited collection of considered
+                    silhouettes, textures and forms.
+                </p>
+
+            </div>
+
+
+            <div class="products">
+
+                <a href="shop.html?product=1" class="product product-large reveal-up">
+
+                    <div class="product-image">
+
+                        <img src="images/jacket front.webp">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span>01 / OUTERWEAR</span>
+                        <h3>The poet jacket (V7)</h3>
+                        <span>Rs.119,900</span>
+
+                    </div>
+
+                </a>
+
+
+                <a href="shop.html?product=2" class="product reveal-up delay-1">
+
+                    <div class="product-image">
+
+                        <img src="images/t shirt front.webp">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span>02 / ESSENTIALS</span>
+                        <h3>The Last Line T-Shirt</h3>
+                        <span>Rs.31,200</span>
+
+                    </div>
+
+                </a>
+
+
+                <a href="shop.html?product=10" class="product reveal-up delay-2">
+
+                    <div class="product-image">
+
+                        <img src="images/hoodie2 front.webp">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span>03 / BOTTOMS</span>
+                        <h3>Emerald made in PAK Hoodie (V6)</h3>
+                        <span>Rs.40,800</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            <div class="footer-hero">
+
+                <div class="footer-year reveal-up">
+                    NOIRE / 2026
+                </div>
+
+                <h2 class="reveal-up delay-1">
+                    DRESS <i>THE MOMENT.</i>
+                </h2>
+
+                <a href="shop.html" class="footer-collection reveal-up delay-2">
+                    <span>EXPLORE COLLECTION</span>
+                    <span class="footer-arrow">↗</span>
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <div class="footer-link-group">
+
+                    <span>EXPLORE</span>
+
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+
+                <div class="footer-link-group">
+
+                    <span>FOLLOW</span>
+
+                    <a href="#">Instagram ↗</a>
+                    <a href="#">Pinterest ↗</a>
+                    <a href="#">Behance ↗</a>
+
+                </div>
+
+
+                <div class="footer-link-group">
+
+                    <span>CONTACT</span>
+
+                    <a href="mailto:hello@noire.studio">
+                        hello@noire.studio
+                    </a>
+
+                    <p>Karachi / Pakistan</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>© 2026 NOIRE STUDIO</span>
+
+                <span>ALL RIGHTS RESERVED</span>
+
+                <a href="#">PRIVACY</a>
+
+                <a href="#">TERMS</a>
+
+            </div>
+
+        </footer>
+
+
+
+
+    </main>
+
+    <script src="index.js"></script>
+    <script src="menu.js"></script>
+
+</body>
+
+</html>
+```
